@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Student - Student Performance System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Edit Student Profile</h1>
+        <p>Update student information and marks</p>
+    </div>
+    
+    <div class="form-container">
+        <form id="editForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Student Name *</label>
+                    <input type="text" id="name" name="name" value="{{ student.name }}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="roll_no">Roll Number *</label>
+                    <input type="number" id="roll_no" name="roll_no" value="{{ student.roll_no }}" required>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="maths">Maths Marks *</label>
+                    <input type="number" id="maths" name="maths" min="0" max="100" value="{{ student.maths }}" required>
+                    <span class="input-hint">0-100</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="science">Science Marks *</label>
+                    <input type="number" id="science" name="science" min="0" max="100" value="{{ student.science }}" required>
+                    <span class="input-hint">0-100</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="english">English Marks *</label>
+                    <input type="number" id="english" name="english" min="0" max="100" value="{{ student.english }}" required>
+                    <span class="input-hint">0-100</span>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="attendence">Attendance % *</label>
+                    <input type="number" id="attendence" name="attendence" min="0" max="100" step="0.1" value="{{ student.attendence }}" required>
+                    <span class="input-hint">0-100</span>
+                </div>
+            </div>
+            
+            <div class="form-group full-width">
+                <label for="comments">Comments</label>
+                <textarea id="comments" name="comments" rows="4" placeholder="Add any notes about student performance...">{{ student.comments }}</textarea>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="icon">✓</i> Update Student
+                </button>
+                <a href="/students" class="btn btn-secondary">
+                    <i class="icon">✕</i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .container {
+        max-width: 600px;
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+    
+    .page-header {
+        margin-bottom: 30px;
+    }
+    
+    .page-header h1 {
+        color: #1a3a52;
+        margin-bottom: 5px;
+    }
+    
+    .page-header p {
+        color: #666;
+        font-size: 14px;
+    }
+    
+    .form-container {
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .form-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+    
+    .form-group label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+    
+    .form-group input,
+    .form-group textarea {
+        padding: 10px 12px;
+        border: 2px solid #e0e0e0;
+        border-radius: 5px;
+        font-size: 14px;
+        font-family: inherit;
+        transition: border-color 0.3s;
+    }
+    
+    .form-group input:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .input-hint {
+        font-size: 12px;
+        color: #999;
+        margin-top: 4px;
+    }
+    
+    .form-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 30px;
+    }
+    
+    .btn {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        border-radius: 5px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+        text-align: center;
+        transition: all 0.3s;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-secondary {
+        background: #f0f0f0;
+        color: #666;
+    }
+    
+    .btn-secondary:hover {
+        background: #e0e0e0;
+    }
+    
+    .success-message {
+        background-color: #efe;
+        color: #3c3;
+        padding: 12px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        display: none;
+        border-left: 4px solid #3c3;
+    }
+    
+    .error-message {
+        background-color: #fee;
+        color: #c33;
+        padding: 12px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        border-left: 4px solid #c33;
+        display: none;
+    }
+</style>
+
+<script>
+    document.getElementById('editForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const studentId = {{ student.id }};
+        const formData = {
+            name: document.getElementById('name').value,
+            roll_no: parseInt(document.getElementById('roll_no').value),
+            maths: parseInt(document.getElementById('maths').value),
+            science: parseInt(document.getElementById('science').value),
+            english: parseInt(document.getElementById('english').value),
+            attendence: parseFloat(document.getElementById('attendence').value),
+            comments: document.getElementById('comments').value
+        };
+        
+        try {
+            const response = await fetch(`/edit-student/${studentId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                const successMsg = document.createElement('div');
+                successMsg.className = 'success-message';
+                successMsg.style.display = 'block';
+                successMsg.textContent = '✓ Student updated successfully! Redirecting...';
+                document.querySelector('.form-container').insertBefore(successMsg, document.getElementById('editForm'));
+                
+                setTimeout(() => {
+                    window.location.href = '/students';
+                }, 1500);
+            } else {
+                const errorMsg = document.createElement('div');
+                errorMsg.className = 'error-message';
+                errorMsg.style.display = 'block';
+                errorMsg.textContent = '✕ Error: ' + result.message;
+                document.querySelector('.form-container').insertBefore(errorMsg, document.getElementById('editForm'));
+            }
+        } catch (error) {
+            const errorMsg = document.createElement('div');
+            errorMsg.className = 'error-message';
+            errorMsg.style.display = 'block';
+            errorMsg.textContent = '✕ Error: ' + error.message;
+            document.querySelector('.form-container').insertBefore(errorMsg, document.getElementById('editForm'));
+        }
+    });
+</script>
+{% endblock %}

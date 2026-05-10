@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Student Performance{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Dashboard</h1>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-content">
+                <h3>Total Students</h3>
+                <p class="stat-value">{{ total_students }}</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-content">
+                <h3>Average Marks</h3>
+                <p class="stat-value">{{ avg_marks }}/100</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-content">
+                <h3>Avg Attendance</h3>
+                <p class="stat-value">{{ avg_attendance }}%</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <div class="stat-content">
+                <h3>Topper</h3>
+                <p class="stat-value">{{ topper.name if topper else 'N/A' }}</p>
+                {% if topper %}<p class="stat-subtitle">{{ topper.average }}/100</p>{% endif %}
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-content">
+                <h3>Pass</h3>
+                <p class="stat-value">{{ pass_count }}</p>
+                <p class="stat-subtitle">{{ (pass_count / total_students * 100)|round|int if total_students > 0 else 0 }}% pass rate</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">❌</div>
+            <div class="stat-content">
+                <h3>Fail</h3>
+                <p class="stat-value">{{ fail_count }}</p>
+                <p class="stat-subtitle">Below passing grade</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="charts-section">
+        <h2>Quick Overview</h2>
+        <div class="charts-grid-full">
+            <div class="chart-container">
+                <h3>Average Marks by Subject</h3>
+                <canvas id="subjectChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Student Performance</h3>
+                <canvas id="performanceChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Grade Distribution</h3>
+                <canvas id="gradeChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="students-preview">
+        <h2>Recent Students</h2>
+        <div class="table-responsive">
+            <table class="students-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Roll No</th>
+                        <th>Maths</th>
+                        <th>Science</th>
+                        <th>English</th>
+                        <th>Average</th>
+                        <th>Attendance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students[:5] %}
+                    <tr>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.roll_no }}</td>
+                        <td class="marks">{{ student.maths }}</td>
+                        <td class="marks">{{ student.science }}</td>
+                        <td class="marks">{{ student.english }}</td>
+                        <td><strong>{{ student.average }}</strong></td>
+                        <td>{{ student.attendence }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <a href="/students" class="btn btn-primary">View All Students</a>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    fetch('/api/chart-data')
+        .then(response => response.json())
+        .then(data => {
+            // Subject Chart
+            const ctxSubject = document.getElementById('subjectChart').getContext('2d');
+            new Chart(ctxSubject, {
+                type: 'bar',
+                data: {
+                    labels: data.names,
+                    datasets: [
+                        { label: 'Maths', data: data.maths, backgroundColor: '#FF6B6B' },
+                        { label: 'Science', data: data.science, backgroundColor: '#4ECDC4' },
+                        { label: 'English', data: data.english, backgroundColor: '#45B7D1' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { position: 'top' } },
+                    scales: { y: { beginAtZero: true, max: 100 } }
+                }
+            });
+
+            // Performance Chart
+            const ctxPerformance = document.getElementById('performanceChart').getContext('2d');
+            new Chart(ctxPerformance, {
+                type: 'line',
+                data: {
+                    labels: data.names,
+                    datasets: [{
+                        label: 'Average Marks',
+                        data: data.average,
+                        borderColor: '#FF6B6B',
+                        backgroundColor: 'rgba(255, 107, 107, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        pointRadius: 5,
+                        pointBackgroundColor: '#FF6B6B'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: { y: { beginAtZero: true, max: 100 } }
+                }
+            });
+        });
+    
+    // Grade Distribution Chart
+    fetch('/api/grade-distribution')
+        .then(response => response.json())
+        .then(data => {
+            const labels = Object.keys(data);
+            const values = Object.values(data);
+            const colors = {
+                'A+': '#1b5e20',
+                'A': '#43a047',
+                'B': '#fbc02d',
+                'C': '#f57c00',
+                'D': '#e64a19',
+                'F': '#d32f2f'
+            };
+            
+            const ctxGrade = document.getElementById('gradeChart').getContext('2d');
+            new Chart(ctxGrade, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: labels.map(g => colors[g])
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { position: 'right' } }
+                }
+            });
+        });
+});
+</script>
+{% endblock %}

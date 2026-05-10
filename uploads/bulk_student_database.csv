@@ -1,0 +1,201 @@
+ID,Name,Roll No,Maths,Science,English,Average,Grade,Status,Attendance %,Comments
+1,Paul,1001,100,71,99,90.0,A,Pass,68.83,Outstanding
+2,Randy,1002,42,100,57,66.33,C,Pass,81.57,Average performance
+3,Brian,1003,85,51,44,60.0,C,Pass,69.09,Excellent work
+4,Angel,1004,89,63,51,67.67,C,Pass,80.85,Excellent work
+5,Eugene,1005,62,41,87,63.33,C,Pass,91.26,Needs improvement
+6,Julia,1006,52,40,59,50.33,D,Pass,90.06,Average performance
+7,Cynthia,1007,67,91,56,71.33,B,Pass,95.45,Good performance
+8,Andrea,1008,50,53,69,57.33,C,Pass,70.76,Average performance
+9,Catherine,1009,66,66,69,67.0,C,Pass,69.27,Needs improvement
+10,Jacqueline,1010,64,86,61,70.33,B,Pass,89.43,Needs improvement
+11,Sean,1011,73,45,60,59.33,C,Pass,74.5,Good performance
+12,Natalie,1012,74,42,84,66.67,C,Pass,66.88,Good performance
+13,Christopher,1013,73,49,76,66.0,C,Pass,97.57,Good performance
+14,Rachel,1014,63,73,93,76.33,B,Pass,76.8,Excellent work
+15,Raymond,1015,84,85,93,87.33,A,Pass,93.32,Needs improvement
+16,Philip,1016,68,61,57,62.0,C,Pass,99.41,Excellent work
+17,Diana,1017,59,90,70,73.0,B,Pass,73.28,Average performance
+18,Jennifer,1018,52,45,58,51.67,D,Pass,81.26,Average performance
+19,Peter,1019,61,80,63,68.0,C,Pass,82.74,Good performance
+20,Victoria,1020,88,45,55,62.67,C,Pass,81.75,Good performance
+21,David,1021,78,78,55,70.33,B,Pass,65.36,Good performance
+22,Eric,1022,72,96,95,87.67,A,Pass,76.79,Needs improvement
+23,Joel,1023,80,73,43,65.33,C,Pass,68.81,Outstanding
+24,Christopher,1024,76,60,78,71.33,B,Pass,78.09,Average performance
+25,Daniel,1025,52,70,99,73.67,B,Pass,82.32,Needs improvement
+26,Jennifer,1026,91,49,61,67.0,C,Pass,96.45,Good performance
+27,Nicole,1027,81,96,64,80.33,B,Pass,75.37,Excellent work
+28,Sandra,1028,74,55,89,72.67,B,Pass,84.55,Needs improvement
+29,Jeffery,1029,67,55,91,71.0,B,Pass,72.03,Good performance
+30,Rose,1030,64,68,90,74.0,B,Pass,75.57,Good performance
+31,Virginia,1031,44,89,96,76.33,B,Pass,96.81,Outstanding
+32,Patrick,1032,59,50,61,56.67,C,Pass,79.81,Needs improvement
+33,Keith,1033,68,63,48,59.67,C,Pass,92.19,Excellent work
+34,Ashley,1034,89,53,76,72.67,B,Pass,65.1,Average performance
+35,Alexis,1035,45,64,73,60.67,C,Pass,70.95,Excellent work
+36,Adam,1036,97,42,91,76.67,B,Pass,75.14,Excellent work
+37,Travis,1037,55,88,45,62.67,C,Pass,74.74,Excellent work
+38,Michael,1038,43,74,87,68.0,C,Pass,74.12,Excellent work
+39,Kayla,1039,99,75,43,72.33,B,Pass,89.3,Average performance
+40,Mark,1040,45,62,86,64.33,C,Pass,68.46,Needs improvement
+41,Karen,1041,74,74,48,65.33,C,Pass,85.5,Outstanding
+42,Robert,1042,98,85,68,83.67,B,Pass,76.43,Outstanding
+43,Brian,1043,47,60,41,49.33,D,Pass,90.36,Average performance
+44,Alyssa,1044,49,68,57,58.0,C,Pass,71.99,Average performance
+45,Ashley,1045,88,66,47,67.0,C,Pass,77.24,Good performance
+46,James,1046,95,96,53,81.33,B,Pass,65.98,Good performance
+47,John,1047,45,71,89,68.33,C,Pass,92.17,Average performance
+48,Karen,1048,69,72,55,65.33,C,Pass,70.83,Outstanding
+49,Danielle,1049,77,61,51,63.0,C,Pass,96.39,Needs improvement
+50,Carrie,1050,96,54,89,79.67,B,Pass,75.19,Excellent work
+51,Todd,1051,87,74,50,70.33,B,Pass,69.71,Outstanding
+52,Kent,1052,49,78,48,58.33,C,Pass,92.95,Good performance
+53,Paul,1053,100,69,57,75.33,B,Pass,76.73,Outstanding
+54,Dakota,1054,94,97,46,79.0,B,Pass,94.0,Needs improvement
+55,Teresa,1055,92,81,73,82.0,B,Pass,65.27,Needs improvement
+56,Jackie,1056,66,78,46,63.33,C,Pass,76.38,Good performance
+57,Gregory,1057,84,53,54,63.67,C,Pass,75.98,Outstanding
+58,Christian,1058,51,50,41,47.33,D,Pass,66.0,Average performance
+59,Glenn,1059,78,97,44,73.0,B,Pass,90.12,Good performance
+60,Margaret,1060,87,53,93,77.67,B,Pass,82.71,Good performance
+61,John,1061,82,80,46,69.33,C,Pass,92.38,Excellent work
+62,Ian,1062,54,83,99,78.67,B,Pass,70.41,Excellent work
+63,Debra,1063,60,66,74,66.67,C,Pass,87.65,Average performance
+64,Lisa,1064,60,83,56,66.33,C,Pass,81.91,Average performance
+65,Cynthia,1065,79,90,55,74.67,B,Pass,70.41,Good performance
+66,Anthony,1066,49,56,68,57.67,C,Pass,80.3,Outstanding
+67,Jennifer,1067,67,80,58,68.33,C,Pass,82.51,Outstanding
+68,Michael,1068,91,61,85,79.0,B,Pass,86.66,Average performance
+69,Dylan,1069,50,100,68,72.67,B,Pass,81.83,Average performance
+70,William,1070,46,40,52,46.0,D,Pass,74.36,Outstanding
+71,Rick,1071,50,96,91,79.0,B,Pass,85.74,Average performance
+72,Wendy,1072,67,81,60,69.33,C,Pass,75.41,Good performance
+73,Joshua,1073,69,45,42,52.0,D,Pass,73.44,Outstanding
+74,Rachel,1074,88,45,50,61.0,C,Pass,91.48,Excellent work
+75,Robert,1075,78,57,47,60.67,C,Pass,91.38,Average performance
+76,Tony,1076,86,48,51,61.67,C,Pass,87.8,Average performance
+77,Brandy,1077,54,91,99,81.33,B,Pass,65.19,Good performance
+78,Patrick,1078,96,86,58,80.0,B,Pass,98.56,Excellent work
+79,Mark,1079,53,69,64,62.0,C,Pass,88.9,Excellent work
+80,Jonathan,1080,67,63,68,66.0,C,Pass,67.84,Good performance
+81,Adrian,1081,96,67,52,71.67,B,Pass,86.08,Needs improvement
+82,Gabrielle,1082,74,82,77,77.67,B,Pass,99.28,Needs improvement
+83,Richard,1083,62,41,55,52.67,D,Pass,94.85,Outstanding
+84,Michelle,1084,48,89,99,78.67,B,Pass,84.96,Outstanding
+85,Diane,1085,84,80,98,87.33,A,Pass,95.34,Good performance
+86,Jasmine,1086,93,94,51,79.33,B,Pass,89.82,Excellent work
+87,Jacob,1087,63,91,56,70.0,B,Pass,90.95,Needs improvement
+88,Jose,1088,70,79,82,77.0,B,Pass,83.96,Average performance
+89,Darius,1089,44,60,50,51.33,D,Pass,90.5,Average performance
+90,Michael,1090,53,40,71,54.67,D,Pass,93.77,Needs improvement
+91,Wesley,1091,94,68,85,82.33,B,Pass,95.72,Needs improvement
+92,Phillip,1092,73,46,48,55.67,C,Pass,82.84,Outstanding
+93,Laura,1093,90,95,40,75.0,B,Pass,81.41,Excellent work
+94,William,1094,63,92,96,83.67,B,Pass,93.78,Outstanding
+95,Brian,1095,93,46,53,64.0,C,Pass,75.75,Outstanding
+96,Brett,1096,82,100,62,81.33,B,Pass,80.91,Good performance
+97,Rebecca,1097,60,79,79,72.67,B,Pass,82.23,Excellent work
+98,Amber,1098,74,62,68,68.0,C,Pass,79.46,Outstanding
+99,Christopher,1099,93,96,95,94.67,A,Pass,89.25,Average performance
+100,Albert,1100,84,44,73,67.0,C,Pass,84.02,Excellent work
+101,Jennifer,1101,89,69,82,80.0,B,Pass,74.24,Average performance
+102,Michael,1102,44,80,78,67.33,C,Pass,66.98,Needs improvement
+103,Molly,1103,74,92,91,85.67,A,Pass,99.13,Good performance
+104,Lisa,1104,96,40,70,68.67,C,Pass,99.77,Good performance
+105,Jessica,1105,93,44,74,70.33,B,Pass,69.33,Good performance
+106,Kyle,1106,88,40,91,73.0,B,Pass,83.04,Good performance
+107,Heather,1107,50,50,71,57.0,C,Pass,74.49,Outstanding
+108,David,1108,48,52,48,49.33,D,Pass,68.95,Good performance
+109,Anthony,1109,49,74,65,62.67,C,Pass,78.25,Needs improvement
+110,Nancy,1110,96,59,97,84.0,B,Pass,86.75,Needs improvement
+111,Kimberly,1111,98,91,73,87.33,A,Pass,78.46,Excellent work
+112,Angela,1112,56,61,48,55.0,C,Pass,69.76,Outstanding
+113,Joshua,1113,74,77,51,67.33,C,Pass,99.4,Average performance
+114,Robert,1114,41,77,57,58.33,C,Pass,79.66,Needs improvement
+115,Brandy,1115,54,91,88,77.67,B,Pass,82.64,Outstanding
+116,Marc,1116,48,97,57,67.33,C,Pass,80.67,Outstanding
+117,Sean,1117,97,60,55,70.67,B,Pass,94.44,Needs improvement
+118,Teresa,1118,64,87,84,78.33,B,Pass,66.12,Needs improvement
+119,Xavier,1119,94,42,74,70.0,B,Pass,90.7,Average performance
+120,Henry,1120,74,95,59,76.0,B,Pass,85.98,Good performance
+121,Robert,1121,70,76,88,78.0,B,Pass,96.09,Average performance
+122,Anthony,1122,80,87,99,88.67,A,Pass,73.62,Excellent work
+123,Amanda,1123,52,100,67,73.0,B,Pass,80.92,Outstanding
+124,Lynn,1124,42,42,87,57.0,C,Pass,66.93,Average performance
+125,Andrew,1125,94,99,48,80.33,B,Pass,81.54,Good performance
+126,Holly,1126,65,70,74,69.67,C,Pass,83.34,Average performance
+127,Thomas,1127,95,62,84,80.33,B,Pass,98.54,Outstanding
+128,Jeremy,1128,58,73,50,60.33,C,Pass,81.25,Good performance
+129,Michael,1129,59,47,67,57.67,C,Pass,88.32,Average performance
+130,Matthew,1130,63,46,81,63.33,C,Pass,99.94,Excellent work
+131,Christopher,1131,61,82,57,66.67,C,Pass,72.02,Needs improvement
+132,Shannon,1132,75,48,47,56.67,C,Pass,76.91,Outstanding
+133,Alan,1133,90,86,53,76.33,B,Pass,66.52,Excellent work
+134,Natalie,1134,46,69,62,59.0,C,Pass,86.71,Average performance
+135,Dylan,1135,57,79,100,78.67,B,Pass,68.85,Needs improvement
+136,Maureen,1136,52,50,49,50.33,D,Pass,70.11,Excellent work
+137,Tonya,1137,66,74,91,77.0,B,Pass,99.54,Average performance
+138,Ronald,1138,54,41,55,50.0,D,Pass,70.98,Excellent work
+139,Christine,1139,60,74,93,75.67,B,Pass,82.94,Needs improvement
+140,Thomas,1140,46,43,41,43.33,D,Pass,98.35,Excellent work
+141,Sarah,1141,41,62,81,61.33,C,Pass,89.04,Good performance
+142,Carolyn,1142,40,46,69,51.67,D,Pass,96.42,Needs improvement
+143,Sarah,1143,51,92,92,78.33,B,Pass,71.17,Good performance
+144,Angela,1144,55,71,96,74.0,B,Pass,75.59,Excellent work
+145,Alexandra,1145,45,46,49,46.67,D,Pass,73.14,Needs improvement
+146,Michele,1146,97,41,61,66.33,C,Pass,90.67,Good performance
+147,Noah,1147,47,98,60,68.33,C,Pass,94.06,Excellent work
+148,Johnathan,1148,53,59,88,66.67,C,Pass,91.43,Good performance
+149,Shawn,1149,69,94,77,80.0,B,Pass,92.47,Excellent work
+150,Michael,1150,91,63,90,81.33,B,Pass,80.03,Average performance
+151,Joseph,1151,98,94,84,92.0,A,Pass,88.1,Good performance
+152,Kelly,1152,68,98,74,80.0,B,Pass,85.96,Needs improvement
+153,Jacob,1153,40,95,48,61.0,C,Pass,80.75,Excellent work
+154,Nicole,1154,99,73,47,73.0,B,Pass,94.98,Excellent work
+155,Jimmy,1155,74,99,53,75.33,B,Pass,70.1,Outstanding
+156,Amber,1156,72,62,47,60.33,C,Pass,71.41,Good performance
+157,Alexis,1157,45,84,51,60.0,C,Pass,69.58,Outstanding
+158,James,1158,60,83,94,79.0,B,Pass,92.44,Excellent work
+159,Ashley,1159,67,65,42,58.0,C,Pass,70.5,Excellent work
+160,Gregory,1160,55,72,84,70.33,B,Pass,67.81,Needs improvement
+161,Timothy,1161,60,43,86,63.0,C,Pass,78.42,Excellent work
+162,Sandra,1162,70,70,72,70.67,B,Pass,97.9,Outstanding
+163,Jasmine,1163,62,52,40,51.33,D,Pass,88.69,Average performance
+164,Christopher,1164,80,77,75,77.33,B,Pass,91.3,Good performance
+165,Sarah,1165,87,53,95,78.33,B,Pass,76.18,Outstanding
+166,Billy,1166,47,81,86,71.33,B,Pass,92.85,Needs improvement
+167,Alexandra,1167,86,78,87,83.67,B,Pass,86.77,Excellent work
+168,Gina,1168,67,53,70,63.33,C,Pass,68.49,Needs improvement
+169,Noah,1169,45,100,59,68.0,C,Pass,91.76,Excellent work
+170,Erin,1170,93,97,92,94.0,A,Pass,74.87,Outstanding
+171,Paul,1171,72,40,56,56.0,C,Pass,83.81,Outstanding
+172,Gregory,1172,85,53,87,75.0,B,Pass,84.17,Good performance
+173,Maureen,1173,95,95,46,78.67,B,Pass,82.56,Good performance
+174,Gary,1174,57,81,65,67.67,C,Pass,93.07,Excellent work
+175,Kimberly,1175,45,40,56,47.0,D,Pass,88.35,Outstanding
+176,Cynthia,1176,81,60,81,74.0,B,Pass,87.65,Good performance
+177,Stacy,1177,96,89,95,93.33,A,Pass,71.28,Average performance
+178,Jaclyn,1178,51,63,71,61.67,C,Pass,88.1,Good performance
+179,Jesse,1179,42,59,59,53.33,D,Pass,90.79,Needs improvement
+180,Wayne,1180,91,88,41,73.33,B,Pass,86.0,Average performance
+181,John,1181,61,86,46,64.33,C,Pass,70.82,Good performance
+182,Todd,1182,61,70,74,68.33,C,Pass,95.44,Excellent work
+183,Elizabeth,1183,84,83,57,74.67,B,Pass,91.72,Needs improvement
+184,Frank,1184,62,99,73,78.0,B,Pass,80.99,Good performance
+185,Jonathan,1185,100,92,84,92.0,A,Pass,74.96,Excellent work
+186,Cindy,1186,70,81,74,75.0,B,Pass,72.55,Average performance
+187,Stephanie,1187,50,58,49,52.33,D,Pass,72.9,Outstanding
+188,Stacey,1188,98,49,89,78.67,B,Pass,93.68,Average performance
+189,John,1189,98,45,68,70.33,B,Pass,71.91,Outstanding
+190,Amanda,1190,45,96,54,65.0,C,Pass,88.84,Needs improvement
+191,Emily,1191,83,48,45,58.67,C,Pass,97.75,Good performance
+192,Jennifer,1192,51,74,62,62.33,C,Pass,93.7,Average performance
+193,Holly,1193,74,68,73,71.67,B,Pass,86.62,Needs improvement
+194,Brian,1194,91,45,47,61.0,C,Pass,98.92,Excellent work
+195,Curtis,1195,47,57,42,48.67,D,Pass,83.43,Average performance
+196,Derek,1196,72,80,52,68.0,C,Pass,85.36,Outstanding
+197,Kaitlyn,1197,63,48,66,59.0,C,Pass,76.93,Average performance
+198,Michael,1198,94,87,79,86.67,A,Pass,99.8,Outstanding
+199,Travis,1199,80,66,81,75.67,B,Pass,83.82,Excellent work
+200,Ruth,1200,59,78,67,68.0,C,Pass,74.2,Needs improvement

@@ -1,0 +1,458 @@
+{% extends "base.html" %}
+
+{% block title %}Bulk Upload - Student Performance System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Bulk Upload Students</h1>
+        <p>Import multiple students from CSV or Excel file</p>
+    </div>
+    
+    <div class="upload-container">
+        <div class="upload-box">
+            <div class="upload-icon">📤</div>
+            <h2>Choose File to Upload</h2>
+            <p>Supported formats: CSV, Excel (.xlsx)</p>
+            
+            <form id="uploadForm">
+                <div class="file-input-wrapper">
+                    <input type="file" id="fileInput" accept=".csv,.xlsx" required>
+                    <label for="fileInput" class="file-label">
+                        <i>📁</i> Select File
+                    </label>
+                    <span id="fileName" class="file-name">No file chosen</span>
+                </div>
+                
+                <button type="submit" class="btn btn-upload">
+                    <i>🚀</i> Upload File
+                </button>
+            </form>
+        </div>
+        
+        <div class="template-section">
+            <h3>📋 File Format Template</h3>
+            <p>Your CSV or Excel file should contain these columns:</p>
+            
+            <div class="template-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>name</th>
+                            <th>roll_no</th>
+                            <th>maths</th>
+                            <th>science</th>
+                            <th>english</th>
+                            <th>attendence</th>
+                            <th>comments</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Aman</td>
+                            <td>1</td>
+                            <td>85</td>
+                            <td>90</td>
+                            <td>88</td>
+                            <td>95.5</td>
+                            <td>Good performance</td>
+                        </tr>
+                        <tr>
+                            <td>Riya</td>
+                            <td>2</td>
+                            <td>92</td>
+                            <td>88</td>
+                            <td>95</td>
+                            <td>98.0</td>
+                            <td>Excellent</td>
+                        </tr>
+                        <tr>
+                            <td>Karan</td>
+                            <td>3</td>
+                            <td>78</td>
+                            <td>82</td>
+                            <td>80</td>
+                            <td>88.5</td>
+                            <td>Needs improvement</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="notes">
+                <h4>Notes:</h4>
+                <ul>
+                    <li>✓ Header row is required (column names)</li>
+                    <li>✓ Marks should be between 0-100</li>
+                    <li>✓ Attendance should be between 0-100 (can be decimal)</li>
+                    <li>✓ Roll number should be unique</li>
+                    <li>✓ Comments field is optional</li>
+                </ul>
+            </div>
+            
+            <div class="download-section">
+                <p>Download sample template:</p>
+                <button type="button" class="btn btn-download" onclick="downloadTemplate('csv')">
+                    📥 Download CSV Template
+                </button>
+                <button type="button" class="btn btn-download" onclick="downloadTemplate('xlsx')">
+                    📥 Download Excel Template
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="successMessage" class="message success-message" style="display: none;"></div>
+    <div id="errorMessage" class="message error-message" style="display: none;"></div>
+    
+    <div id="progressContainer" class="progress-container" style="display: none;">
+        <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <p id="progressText">Uploading... Please wait</p>
+    </div>
+</div>
+
+<style>
+    .container {
+        max-width: 900px;
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+    
+    .page-header {
+        margin-bottom: 30px;
+    }
+    
+    .page-header h1 {
+        color: #1a3a52;
+        margin-bottom: 5px;
+    }
+    
+    .page-header p {
+        color: #666;
+        font-size: 14px;
+    }
+    
+    .upload-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 20px;
+    }
+    
+    .upload-box {
+        background: white;
+        padding: 40px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+    
+    .upload-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+    
+    .upload-box h2 {
+        color: #1a3a52;
+        margin-bottom: 10px;
+    }
+    
+    .upload-box > p {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+    
+    .file-input-wrapper {
+        position: relative;
+        margin-bottom: 20px;
+    }
+    
+    #fileInput {
+        display: none;
+    }
+    
+    .file-label {
+        display: inline-block;
+        padding: 12px 24px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: transform 0.2s;
+        margin-bottom: 10px;
+    }
+    
+    .file-label:hover {
+        transform: translateY(-2px);
+    }
+    
+    .file-name {
+        display: block;
+        font-size: 13px;
+        color: #666;
+        margin-top: 10px;
+        min-height: 20px;
+    }
+    
+    .btn-upload {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .btn-upload:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .template-section {
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .template-section h3 {
+        color: #1a3a52;
+        margin-bottom: 15px;
+    }
+    
+    .template-section > p {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+    
+    .template-table {
+        overflow-x: auto;
+        margin-bottom: 20px;
+    }
+    
+    .template-table table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+    
+    .template-table th {
+        background: #f0f0f0;
+        padding: 10px;
+        text-align: left;
+        font-weight: 600;
+        color: #333;
+    }
+    
+    .template-table td {
+        padding: 10px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .template-table tbody tr:hover {
+        background: #fafafa;
+    }
+    
+    .notes {
+        background: #f9f9f9;
+        padding: 15px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+    }
+    
+    .notes h4 {
+        color: #1a3a52;
+        margin-bottom: 10px;
+    }
+    
+    .notes ul {
+        list-style: none;
+        font-size: 13px;
+        color: #666;
+    }
+    
+    .notes li {
+        padding: 5px 0;
+    }
+    
+    .download-section {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #e0e0e0;
+    }
+    
+    .download-section p {
+        font-size: 13px;
+        color: #666;
+        margin-bottom: 10px;
+    }
+    
+    .btn-download {
+        display: inline-block;
+        padding: 10px 16px;
+        background: #f0f0f0;
+        color: #333;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-right: 10px;
+        margin-bottom: 10px;
+        transition: all 0.3s;
+    }
+    
+    .btn-download:hover {
+        background: #e0e0e0;
+    }
+    
+    .message {
+        padding: 15px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+    
+    .success-message {
+        background-color: #efe;
+        color: #3c3;
+        border-left: 4px solid #3c3;
+    }
+    
+    .error-message {
+        background-color: #fee;
+        color: #c33;
+        border-left: 4px solid #c33;
+    }
+    
+    .progress-container {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .progress-bar {
+        width: 100%;
+        height: 20px;
+        background: #f0f0f0;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 10px;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        animation: progress 3s ease-in-out infinite;
+    }
+    
+    @keyframes progress {
+        0% { width: 0%; }
+        50% { width: 100%; }
+        100% { width: 100%; }
+    }
+    
+    #progressText {
+        text-align: center;
+        color: #666;
+        font-size: 13px;
+    }
+    
+    @media (max-width: 768px) {
+        .upload-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<script>
+    // File input change event
+    document.getElementById('fileInput').addEventListener('change', (e) => {
+        const fileName = e.target.files[0]?.name || 'No file chosen';
+        document.getElementById('fileName').textContent = fileName;
+    });
+    
+    // Form submission
+    document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const fileInput = document.getElementById('fileInput');
+        if (!fileInput.files[0]) {
+            showError('Please select a file');
+            return;
+        }
+        
+        const formData = new FormData();
+        formData.append('file', fileInput.files[0]);
+        
+        showProgress();
+        
+        try {
+            const response = await fetch('/bulk-upload', {
+                method: 'POST',
+                body: formData
+            });
+            
+            const result = await response.json();
+            
+            hideProgress();
+            
+            if (result.success) {
+                showSuccess(result.message);
+                setTimeout(() => {
+                    window.location.href = '/students';
+                }, 2000);
+            } else {
+                showError(result.message);
+            }
+        } catch (error) {
+            hideProgress();
+            showError('Error uploading file: ' + error.message);
+        }
+    });
+    
+    function showSuccess(message) {
+        const msgDiv = document.getElementById('successMessage');
+        msgDiv.textContent = '✓ ' + message;
+        msgDiv.style.display = 'block';
+        document.getElementById('errorMessage').style.display = 'none';
+    }
+    
+    function showError(message) {
+        const msgDiv = document.getElementById('errorMessage');
+        msgDiv.textContent = '✕ ' + message;
+        msgDiv.style.display = 'block';
+        document.getElementById('successMessage').style.display = 'none';
+    }
+    
+    function showProgress() {
+        document.getElementById('progressContainer').style.display = 'block';
+    }
+    
+    function hideProgress() {
+        document.getElementById('progressContainer').style.display = 'none';
+    }
+    
+    function downloadTemplate(format) {
+        if (format === 'csv') {
+            const csv = 'name,roll_no,maths,science,english,attendence,comments\nAman,1,85,90,88,95.5,Good performance\nRiya,2,92,88,95,98.0,Excellent\nKaran,3,78,82,80,88.5,Needs improvement';
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'students_template.csv';
+            a.click();
+        }
+    }
+</script>
+{% endblock %}

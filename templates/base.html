@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Performance System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">📊 Student Performance</div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">Dashboard</a></li>
+                <li><a href="/students" class="nav-link">Students</a></li>
+                <li><a href="/analytics" class="nav-link">Analytics</a></li>
+                <li class="dropdown">
+                    <span class="nav-link dropdown-toggle">⚙️ Tools</span>
+                    <div class="dropdown-menu">
+                        <a href="/add-student">+ Add Student</a>
+                        <a href="/bulk-upload">📤 Bulk Upload</a>
+                        <a href="/export-csv">📥 Export CSV</a>
+                        <a href="/export-pdf">📄 Export PDF</a>
+                    </div>
+                </li>
+                <li><a href="/logout" class="nav-link btn-logout">🚪 Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Student Performance Analysis System. All rights reserved.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

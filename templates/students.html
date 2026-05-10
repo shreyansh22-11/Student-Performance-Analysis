@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}Students - Student Performance{% endblock %}
+
+{% block content %}
+<div class="students-page">
+    <h1>👥 All Students</h1>
+    
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search by name or roll no..." class="search-input">
+    </div>
+
+    <div class="table-responsive">
+        <table class="students-table full-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Roll No</th>
+                    <th>Maths</th>
+                    <th>Science</th>
+                    <th>English</th>
+                    <th>Average</th>
+                    <th>Grade</th>
+                    <th>Status</th>
+                    <th>Attendance %</th>
+                    <th>Comments</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="studentsTableBody">
+                {% for student in students %}
+                <tr data-id="{{ student.id }}">
+                    <td>{{ student.id }}</td>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.roll_no }}</td>
+                    <td class="marks">{{ student.maths }}</td>
+                    <td class="marks">{{ student.science }}</td>
+                    <td class="marks">{{ student.english }}</td>
+                    <td><strong>{{ student.average }}</strong></td>
+                    <td><span class="grade-badge grade-{{ student.grade }}">{{ student.grade }}</span></td>
+                    <td>
+                        <span class="status-badge status-{{ student.status }}">
+                            {{ student.status }}
+                        </span>
+                    </td>
+                    <td>{{ student.attendence }}%</td>
+                    <td title="{{ student.comments }}">{{ student.comments[:30] }}{% if student.comments|length > 30 %}...{% endif %}</td>
+                    <td>
+                        <a href="/edit-student/{{ student.id }}" class="btn-edit" title="Edit">✏️</a>
+                        <button class="btn-delete" onclick="deleteStudent({{ student.id }})" title="Delete">🗑️</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .grade-badge {
+        display: inline-block;
+        padding: 0.4rem 0.8rem;
+        border-radius: 5px;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+    
+    .grade-A+ {
+        background: #c8e6c9;
+        color: #1b5e20;
+    }
+    
+    .grade-A {
+        background: #a5d6a7;
+        color: #1b5e20;
+    }
+    
+    .grade-B {
+        background: #fff9c4;
+        color: #f57f17;
+    }
+    
+    .grade-C {
+        background: #ffe0b2;
+        color: #e65100;
+    }
+    
+    .grade-D {
+        background: #ffccbc;
+        color: #d84315;
+    }
+    
+    .grade-F {
+        background: #ffcdd2;
+        color: #c62828;
+    }
+    
+    .status-badge {
+        display: inline-block;
+        padding: 0.4rem 0.8rem;
+        border-radius: 5px;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+    
+    .status-Pass {
+        background: #c8e6c9;
+        color: #1b5e20;
+    }
+    
+    .status-Fail {
+        background: #ffcdd2;
+        color: #c62828;
+    }
+    
+    .btn-edit {
+        padding: 0.4rem 0.8rem;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s;
+        margin-right: 5px;
+    }
+    
+    .btn-edit:hover {
+        background: #764ba2;
+        transform: scale(1.1);
+    }
+    
+    .btn-delete {
+        padding: 0.4rem 0.8rem;
+        background: #ff6b6b;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .btn-delete:hover {
+        background: #ff5252;
+        transform: scale(1.1);
+    }
+</style>
+
+<script>
+function deleteStudent(id) {
+    if(confirm('Are you sure you want to delete this student?')) {
+        fetch(`/delete-student/${id}`, { method: 'DELETE' })
+            .then(response => response.json())
+            .then(data => {
+                if(data.success) {
+                    alert(data.message);
+                    document.querySelector(`tr[data-id="${id}"]`).remove();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            });
+    }
+}
+
+// Search functionality
+document.getElementById('searchInput').addEventListener('keyup', function(e) {
+    const searchTerm = e.target.value.toLowerCase();
+    document.querySelectorAll('#studentsTableBody tr').forEach(row => {
+        const name = row.cells[1].textContent.toLowerCase();
+        const rollNo = row.cells[2].textContent.toLowerCase();
+        row.style.display = (name.includes(searchTerm) || rollNo.includes(searchTerm)) ? '' : 'none';
+    });
+});
+</script>
+{% endblock %}

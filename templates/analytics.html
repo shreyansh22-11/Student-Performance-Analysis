@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics - Student Performance{% endblock %}
+
+{% block content %}
+<div class="analytics-page">
+    <h1>Analytics & Reports</h1>
+
+    <div class="charts-grid-full">
+        <div class="chart-container">
+            <h3>Average Marks by Subject</h3>
+            <canvas id="subjectAverageChart"></canvas>
+        </div>
+        
+        <div class="chart-container">
+            <h3>Student Performance Distribution</h3>
+            <canvas id="performanceDistributionChart"></canvas>
+        </div>
+        
+        <div class="chart-container">
+            <h3>Attendance Statistics</h3>
+            <canvas id="attendanceChart"></canvas>
+        </div>
+        
+        <div class="chart-container">
+            <h3>Subject-wise Performance</h3>
+            <canvas id="subjectDetailChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const studentsData = {{ students | safe }};
+    
+    // Calculate subject averages
+    const subjects = ['Maths', 'Science', 'English'];
+    const subjectAvgs = subjects.map(subject => {
+        const key = subject.toLowerCase();
+        return (studentsData.reduce((sum, s) => sum + s[key], 0) / studentsData.length).toFixed(2);
+    });
+    
+    // Average marks by subject
+    const ctxSubjectAvg = document.getElementById('subjectAverageChart').getContext('2d');
+    new Chart(ctxSubjectAvg, {
+        type: 'doughnut',
+        data: {
+            labels: subjects,
+            datasets: [{
+                data: subjectAvgs,
+                backgroundColor: ['#FF6B6B', '#4ECDC4', '#45B7D1']
+            }]
+        },
+        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+
+    // Performance distribution
+    const ctxPerformanceDist = document.getElementById('performanceDistributionChart').getContext('2d');
+    new Chart(ctxPerformanceDist, {
+        type: 'bar',
+        data: {
+            labels: studentsData.map(s => s.name),
+            datasets: [{
+                label: 'Average Marks',
+                data: studentsData.map(s => s.average),
+                backgroundColor: '#45B7D1'
+            }]
+        },
+        options: {
+            responsive: true,
+            indexAxis: 'y',
+            scales: { x: { beginAtZero: true, max: 100 } }
+        }
+    });
+
+    // Attendance statistics
+    const ctxAttendance = document.getElementById('attendanceChart').getContext('2d');
+    new Chart(ctxAttendance, {
+        type: 'radar',
+        data: {
+            labels: studentsData.map(s => s.name),
+            datasets: [{
+                label: 'Attendance %',
+                data: studentsData.map(s => s.attendence),
+                borderColor: '#FF6B6B',
+                backgroundColor: 'rgba(255, 107, 107, 0.2)',
+                pointBackgroundColor: '#FF6B6B'
+            }]
+        },
+        options: { responsive: true, scales: { r: { beginAtZero: true, max: 100 } } }
+    });
+
+    // Subject-wise performance
+    const ctxSubjectDetail = document.getElementById('subjectDetailChart').getContext('2d');
+    new Chart(ctxSubjectDetail, {
+        type: 'line',
+        data: {
+            labels: studentsData.map(s => s.name),
+            datasets: [
+                {
+                    label: 'Maths',
+                    data: studentsData.map(s => s.maths),
+                    borderColor: '#FF6B6B',
+                    tension: 0.4
+                },
+                {
+                    label: 'Science',
+                    data: studentsData.map(s => s.science),
+                    borderColor: '#4ECDC4',
+                    tension: 0.4
+                },
+                {
+                    label: 'English',
+                    data: studentsData.map(s => s.english),
+                    borderColor: '#45B7D1',
+                    tension: 0.4
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            scales: { y: { beginAtZero: true, max: 100 } }
+        }
+    });
+});
+</script>
+{% endblock %}
