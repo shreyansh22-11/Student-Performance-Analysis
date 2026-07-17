@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request, jsonify, redirect, session, send_file
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
-import mysql.connector
+import sqlite3
 import pandas as pd
 import numpy as np
 import json
@@ -29,12 +29,7 @@ app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
 # Database connection
 def get_db_connection():
-    return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="student"
-    )
+    return sqlite3.connect("student.db")
 
 # Initialize database with new schema
 def init_db():
@@ -44,10 +39,10 @@ def init_db():
     # Create users table
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS users (
-        id INT AUTO_INCREMENT PRIMARY KEY,
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
         username VARCHAR(50) UNIQUE NOT NULL,
         password VARCHAR(255) NOT NULL,
-        role ENUM('admin', 'teacher') DEFAULT 'teacher',
+        role TEXT DEFAULT 'teacher',
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )
     """)
@@ -55,7 +50,7 @@ def init_db():
     # Create student table with new fields
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS student (
-        id INT AUTO_INCREMENT PRIMARY KEY,
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
         name VARCHAR(50),
         roll_no INT,
         maths INT,
@@ -65,7 +60,7 @@ def init_db():
         comments TEXT,
         semester INT DEFAULT 1,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )
     """)
     
@@ -74,7 +69,7 @@ def init_db():
     if cursor.fetchone()[0] == 0:
         hashed_pass = generate_password_hash('admin123')
         cursor.execute(
-            "INSERT INTO users (username, password, role) VALUES (%s, %s, %s)",
+            "INSERT INTO users (username, password, role) VALUES (?, ?, ?)",
             ('admin', hashed_pass, 'admin')
         )
         conn.commit()
@@ -93,7 +88,7 @@ def init_db():
             attendence = round(random.uniform(70, 100), 2)
             cursor.execute("""
                 INSERT INTO student (name, roll_no, maths, science, english, attendence, comments, semester) 
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """, (name, i, maths, science, english, attendence, "Good performance", 1))
         conn.commit()
     
@@ -163,7 +158,7 @@ def login():
         
         conn = get_db_connection()
         cursor = conn.cursor()
-        cursor.execute("SELECT id, password, role FROM users WHERE username=%s", (username,))
+        cursor.execute("SELECT id, password, role FROM users WHERE username=?", (username,))
         user = cursor.fetchone()
         cursor.close()
         conn.close()
@@ -239,7 +234,7 @@ def add_student():
             
             cursor.execute("""
                 INSERT INTO student (name, roll_no, maths, science, english, attendence, comments, semester)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """, (data['name'], data['roll_no'], data['maths'], data['science'], 
                   data['english'], data['attendence'], data.get('comments', ''), 1))
             
@@ -264,8 +259,8 @@ def edit_student(student_id):
             
             cursor.execute("""
                 UPDATE student 
-                SET name=%s, roll_no=%s, maths=%s, science=%s, english=%s, attendence=%s, comments=%s
-                WHERE id=%s
+                SET name=?, roll_no=?, maths=?, science=?, english=?, attendence=?, comments=?
+                WHERE id=?
             """, (data['name'], data['roll_no'], data['maths'], data['science'],
                   data['english'], data['attendence'], data.get('comments', ''), student_id))
             
@@ -279,7 +274,7 @@ def edit_student(student_id):
     
     conn = get_db_connection()
     cursor = conn.cursor()
-    cursor.execute("SELECT id, name, roll_no, maths, science, english, attendence, comments FROM student WHERE id=%s", (student_id,))
+    cursor.execute("SELECT id, name, roll_no, maths, science, english, attendence, comments FROM student WHERE id=?", (student_id,))
     student = cursor.fetchone()
     cursor.close()
     conn.close()
@@ -304,7 +299,7 @@ def delete_student(student_id):
     try:
         conn = get_db_connection()
         cursor = conn.cursor()
-        cursor.execute("DELETE FROM student WHERE id = %s", (student_id,))
+        cursor.execute("DELETE FROM student WHERE id = ?", (student_id,))
         conn.commit()
         cursor.close()
         conn.close()
@@ -354,7 +349,7 @@ def bulk_upload():
                 for idx, row in df.iterrows():
                     cursor.execute("""
                         INSERT INTO student (name, roll_no, maths, science, english, attendence, comments, semester)
-                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                     """, (
                         str(row['name']).strip(),
                         int(row['roll_no']),
